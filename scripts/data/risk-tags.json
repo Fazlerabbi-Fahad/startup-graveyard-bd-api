@@ -1,0 +1,783 @@
+{
+  "inputs": {
+    "industry": {
+      "label": "Industry",
+      "weight": 2,
+      "options": {
+        "ecom": "E-commerce / online shop",
+        "mobility": "Ride-sharing / mobility",
+        "food": "Food delivery",
+        "logistics": "Delivery / logistics",
+        "media": "Media / content",
+        "social": "Social / consumer app",
+        "search": "Search / internet tools",
+        "classifieds": "Classifieds / listings",
+        "services": "Services / agency",
+        "saas": "Software for businesses (SaaS)"
+      }
+    },
+    "model": {
+      "label": "Business model",
+      "weight": 3,
+      "options": {
+        "marketplace": "Marketplace (others sell)",
+        "ownretail": "Online shop (you sell)",
+        "ondemand": "On-demand platform",
+        "agent": "Agent / partner network",
+        "free": "Free app or content",
+        "b2b": "B2B supply",
+        "service": "Done-for-you service"
+      }
+    },
+    "customer": {
+      "label": "Target customer",
+      "weight": 1,
+      "options": {
+        "urban": "Urban consumers",
+        "rural": "Outside Dhaka / rural",
+        "women": "Women",
+        "youth": "Students / young people",
+        "smb": "Small businesses",
+        "overseas": "Customers abroad"
+      }
+    },
+    "revenue": {
+      "label": "Revenue model",
+      "weight": 2,
+      "options": {
+        "commission": "Commission",
+        "margin": "Product margin",
+        "fees": "Delivery or service fees",
+        "ads": "Advertising",
+        "paid": "Paid plans / downloads",
+        "grant": "Grants or contracts"
+      }
+    },
+    "acquisition": {
+      "label": "Customer acquisition",
+      "weight": 2,
+      "options": {
+        "discounts": "Deep discounts / cashback",
+        "bigads": "Heavy ads, sponsorship, celebrities",
+        "social": "Facebook groups / communities",
+        "agents": "Agents or partners",
+        "organic": "Word of mouth / organic"
+      }
+    },
+    "dependencies": {
+      "label": "Operational dependencies",
+      "weight": 3,
+      "options": {
+        "advance": "Customer advance payments",
+        "delivery": "Own delivery / logistics",
+        "supply": "Riders or gig workers",
+        "platform": "Another platform's rules or API",
+        "licence": "Government licence or rules",
+        "credit": "Supplier / merchant credit",
+        "funding": "Next funding round",
+        "parent": "A parent company"
+      }
+    }
+  },
+  "themes": {
+    "advance": {
+      "label": "Running on customers' advance payments",
+      "question": "Could you deliver every open order from money you already have, without using new customers' payments? Several cases collapsed when the July 2021 escrow rules held payments until delivery."
+    },
+    "discount": {
+      "label": "Growth bought with discounts",
+      "question": "What is your profit per order at full price, and how many customers come back when the discount ends?"
+    },
+    "bypass": {
+      "label": "Users or sellers going around the platform",
+      "question": "What stops sellers, riders or buyers from finishing the deal outside your platform to save your commission?"
+    },
+    "supply": {
+      "label": "Not enough riders or supply-side partners",
+      "question": "How many active riders or partners do you need per 100 daily requests, and what does it cost to recruit and keep one?"
+    },
+    "regulation": {
+      "label": "Regulation or licence shock",
+      "question": "Which licence or rule does your model depend on, and could you survive a three-month suspension?"
+    },
+    "funding": {
+      "label": "Dependence on the next funding round",
+      "question": "How many months can you run if the next round never comes, and what would you cut first?"
+    },
+    "platform": {
+      "label": "Dependence on another platform",
+      "question": "What happens if the platform you depend on (Facebook, Google, an app store) changes its rules tomorrow?"
+    },
+    "delivery": {
+      "label": "Delivery cost and reliability",
+      "question": "What does one delivery cost you in each area, compared with what customers will pay for it?"
+    },
+    "competition": {
+      "label": "Better-funded or bigger competitors",
+      "question": "If a better-funded rival copies you in six months, why would customers stay with you?"
+    },
+    "governance": {
+      "label": "Weak governance of customer money",
+      "question": "Is customer money held in your own registered company's account, separate from any other business?"
+    },
+    "nomodel": {
+      "label": "No clear way to make money",
+      "question": "Who pays you, how much, and have at least ten of them paid already?"
+    },
+    "team": {
+      "label": "Founder or team breakdown",
+      "question": "Is the founders' agreement on equity, roles and vesting written down and signed?"
+    },
+    "parent": {
+      "label": "Owner or parent company decisions",
+      "question": "If your main owner or investor changes strategy, can the business stand on its own?"
+    },
+    "focus": {
+      "label": "Too many business lines at once",
+      "question": "If you had to keep only one product line today, which would it be?"
+    },
+    "overseas": {
+      "label": "Serving customers far away",
+      "question": "How will you win and serve customers in another country from where your team is?"
+    },
+    "pmf": {
+      "label": "No product-market fit",
+      "question": "What evidence do you have that users would be upset if your product disappeared?"
+    },
+    "credit": {
+      "label": "Supplier credit drying up",
+      "question": "If suppliers stopped giving you credit, how many weeks could you keep delivering?"
+    }
+  },
+  "dependencyToTheme": {
+    "advance": "advance",
+    "supply": "supply",
+    "platform": "platform",
+    "licence": "regulation",
+    "credit": "credit",
+    "funding": "funding",
+    "parent": "parent",
+    "delivery": "delivery"
+  },
+  "cases": [
+    {
+      "slug": "obhai-bike",
+      "name": "Obhai Bike",
+      "sector": "Mobility",
+      "years": "2018–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["mobility"],
+        "model": ["ondemand"],
+        "customer": ["urban", "women"],
+        "revenue": ["commission"],
+        "acquisition": [],
+        "dependencies": ["supply", "licence"]
+      },
+      "risks": [
+        {
+          "text": "Riders moved to off-app trips to avoid commissions",
+          "theme": "bypass"
+        },
+        {
+          "text": "Demand fell sharply after the 2020 ride-sharing suspension",
+          "theme": "regulation"
+        },
+        {
+          "text": "Women-only Obon could not recruit enough women riders",
+          "theme": "supply"
+        }
+      ],
+      "mainSource": {
+        "title": "TBS: Bike-sharing through apps on decline",
+        "url": "https://www.tbsnews.net/node/706030"
+      }
+    },
+    {
+      "slug": "dugdugi",
+      "name": "Dugdugi",
+      "sector": "Media",
+      "years": "2013–2014",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["media"],
+        "model": ["free"],
+        "customer": ["youth", "urban"],
+        "revenue": ["ads", "paid"],
+        "acquisition": [],
+        "dependencies": ["licence", "funding"]
+      },
+      "risks": [
+        {
+          "text": "Founding-team dispute over equity and management (reported, not confirmed)",
+          "theme": "team"
+        },
+        { "text": "No outside funding round was closed", "theme": "funding" },
+        {
+          "text": "Ad model needed a scale a piracy-heavy market did not give",
+          "theme": "nomodel"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: What's happened to Dugdugi?",
+        "url": "https://futurestartup.com/2015/02/23/why-dugdugi-is-dead/"
+      }
+    },
+    {
+      "slug": "incogmito",
+      "name": "Incogmito",
+      "sector": "Social app",
+      "years": "2014–2015",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["social"],
+        "model": ["free"],
+        "customer": ["youth"],
+        "revenue": ["paid"],
+        "acquisition": [],
+        "dependencies": ["platform", "funding"]
+      },
+      "risks": [
+        {
+          "text": "Core flow depended on Facebook; one API change switched it off",
+          "theme": "platform"
+        },
+        { "text": "Never passed a few hundred users", "theme": "pmf" },
+        {
+          "text": "Outside funds covered only about six months",
+          "theme": "funding"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: Incogmito Shuts Down",
+        "url": "https://futurestartup.com/2015/07/24/incogmito-shuts-down"
+      }
+    },
+    {
+      "slug": "kaymu-bangladesh",
+      "name": "Kaymu Bangladesh",
+      "sector": "eCommerce",
+      "years": "2013–2017",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["marketplace"],
+        "customer": ["urban"],
+        "revenue": ["commission"],
+        "acquisition": ["bigads"],
+        "dependencies": ["parent", "delivery"]
+      },
+      "risks": [
+        {
+          "text": "Commission-only model gave no control over stock, payment or delivery",
+          "theme": "bypass"
+        },
+        { "text": "Heavy marketing spend without traction", "theme": "pmf" },
+        {
+          "text": "Parent's global restructuring folded it into sister brand Daraz",
+          "theme": "parent"
+        }
+      ],
+      "mainSource": {
+        "title": "Daily Star: Daraz completes merger with Kaymu",
+        "url": "https://www.thedailystar.net/node/1364995"
+      }
+    },
+    {
+      "slug": "deligram",
+      "name": "Deligram",
+      "sector": "eCommerce",
+      "years": "2017–",
+      "outcome": "Dormant",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["agent", "b2b"],
+        "customer": ["rural"],
+        "revenue": ["commission", "fees", "margin"],
+        "acquisition": ["agents"],
+        "dependencies": ["delivery", "funding"]
+      },
+      "risks": [
+        {
+          "text": "Rural delivery cost about Tk 150 per order against Tk 30–50 customers would pay",
+          "theme": "delivery"
+        },
+        {
+          "text": "Running B2B and B2C together hurt performance and fundraising",
+          "theme": "focus"
+        },
+        {
+          "text": "Investor appetite faded after about $2.5M raised",
+          "theme": "funding"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: Deligram pivots to B2B",
+        "url": "https://futurestartup.com/2020/10/14/deligram-acquires-shopway-pivots-to-b2b/"
+      }
+    },
+    {
+      "slug": "umbrii",
+      "name": "Umbrii",
+      "sector": "Services",
+      "years": "2015",
+      "outcome": "Defunct",
+      "causesInferred": true,
+      "tags": {
+        "industry": ["services"],
+        "model": ["service"],
+        "customer": ["overseas", "smb"],
+        "revenue": ["paid"],
+        "acquisition": [],
+        "dependencies": []
+      },
+      "risks": [
+        {
+          "text": "Winning US and Canadian clients with the team in Dhaka (inferred)",
+          "theme": "overseas"
+        },
+        {
+          "text": "Squeezed between cheap software tools and local agencies (inferred)",
+          "theme": "competition"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: 05 startups that failed last year",
+        "url": "https://futurestartup.com/2016/04/04/05-startups-failed-bangladesh-last-year/"
+      }
+    },
+    {
+      "slug": "joldi",
+      "name": "Joldi",
+      "sector": "Logistics",
+      "years": "2013–2015",
+      "outcome": "Defunct",
+      "causesInferred": true,
+      "tags": {
+        "industry": ["logistics"],
+        "model": ["ondemand", "b2b"],
+        "customer": ["smb"],
+        "revenue": ["fees"],
+        "acquisition": [],
+        "dependencies": ["supply", "funding", "delivery"]
+      },
+      "risks": [
+        {
+          "text": "Seven-rider team turned away orders for lack of staff (inferred)",
+          "theme": "supply"
+        },
+        {
+          "text": "Bootstrapped while eCourier and Pathao had outside capital (inferred)",
+          "theme": "competition"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: 05 startups that failed last year",
+        "url": "https://futurestartup.com/2016/04/04/05-startups-failed-bangladesh-last-year/"
+      }
+    },
+    {
+      "slug": "online-kenakata",
+      "name": "Online Kenakata",
+      "sector": "eCommerce",
+      "years": "–2015",
+      "outcome": "Defunct",
+      "causesInferred": true,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["marketplace"],
+        "customer": ["urban"],
+        "revenue": ["commission"],
+        "acquisition": [],
+        "dependencies": []
+      },
+      "risks": [
+        {
+          "text": "Commission on small orders brings thin revenue (inferred)",
+          "theme": "nomodel"
+        },
+        {
+          "text": "Out-spent by better-funded Kaymu and free classifieds (inferred)",
+          "theme": "competition"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: 05 startups that failed last year",
+        "url": "https://futurestartup.com/2016/04/04/05-startups-failed-bangladesh-last-year/"
+      }
+    },
+    {
+      "slug": "shohoz-ride-food-truck",
+      "name": "Shohoz Ride, Food and Truck",
+      "sector": "Mobility",
+      "years": "2018–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["mobility", "food", "logistics"],
+        "model": ["ondemand"],
+        "customer": ["urban"],
+        "revenue": ["commission", "fees"],
+        "acquisition": ["discounts"],
+        "dependencies": ["supply", "licence", "funding", "delivery"]
+      },
+      "risks": [
+        {
+          "text": "2020 ban, then riders moved off-app to avoid commissions",
+          "theme": "bypass"
+        },
+        {
+          "text": "Food delivery discount war funded by investor money",
+          "theme": "discount"
+        },
+        {
+          "text": "Entered several capital-heavy verticals at once",
+          "theme": "focus"
+        }
+      ],
+      "mainSource": {
+        "title": "TBS: Shohoz laying off ride-sharing, food teams",
+        "url": "https://www.tbsnews.net/node/316870"
+      }
+    },
+    {
+      "slug": "aladiner-prodip",
+      "name": "Aladiner Prodip",
+      "sector": "eCommerce",
+      "years": "2020–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["ownretail"],
+        "customer": ["youth", "urban"],
+        "revenue": ["margin"],
+        "acquisition": ["social", "discounts"],
+        "dependencies": ["advance", "licence"]
+      },
+      "risks": [
+        {
+          "text": "No outside capital; fulfilment relied on customers' advances",
+          "theme": "advance"
+        },
+        {
+          "text": "The 30 June 2021 rule released payments only after delivery",
+          "theme": "regulation"
+        },
+        {
+          "text": "Discounted bikes and phones sold through student and Facebook networks",
+          "theme": "discount"
+        }
+      ],
+      "mainSource": {
+        "title": "Daily Star: Ponzi schemes brought them Tk 6,050cr",
+        "url": "https://www.thedailystar.net/business/economy/news/ponzi-schemes-brought-them-tk-6050cr-just-4-months-2984746"
+      }
+    },
+    {
+      "slug": "lily-ride",
+      "name": "Lily",
+      "sector": "Mobility",
+      "years": "2017–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["mobility"],
+        "model": ["ondemand"],
+        "customer": ["women", "urban"],
+        "revenue": ["fees"],
+        "acquisition": [],
+        "dependencies": ["supply", "licence", "funding"]
+      },
+      "risks": [
+        {
+          "text": "150–250 requests a day but about 15 completed for lack of women riders",
+          "theme": "supply"
+        },
+        {
+          "text": "Friends-and-family money only, no cash cushion",
+          "theme": "funding"
+        },
+        { "text": "2020 ride-sharing suspension", "theme": "regulation" }
+      ],
+      "mainSource": {
+        "title": "TBS: Women-only ridesharing apps step on the brakes",
+        "url": "https://www.tbsnews.net/features/panorama/women-only-ridesharing-apps-step-brakes-690570"
+      }
+    },
+    {
+      "slug": "ajkerdeal",
+      "name": "AjkerDeal",
+      "sector": "eCommerce",
+      "years": "2011–2025",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["marketplace"],
+        "customer": ["rural"],
+        "revenue": ["commission"],
+        "acquisition": [],
+        "dependencies": ["delivery", "credit", "funding"]
+      },
+      "risks": [
+        {
+          "text": "Commissions capped at 10–15% by its affordability promise",
+          "theme": "nomodel"
+        },
+        {
+          "text": "Facebook sellers reached buyers without paying commission",
+          "theme": "bypass"
+        },
+        {
+          "text": "Unreliable delivery outside Dhaka; supplier credit tightened after 2021",
+          "theme": "delivery"
+        }
+      ],
+      "mainSource": {
+        "title": "Future Startup: Ajkerdeal beyond Dhaka",
+        "url": "https://futurestartup.com/2016/12/19/inside-ajkderdeals-big-plan-take-e-commerce-beyond-dhaka/"
+      }
+    },
+    {
+      "slug": "hungrynaki",
+      "name": "HungryNaki",
+      "sector": "Food delivery",
+      "years": "2013–2023",
+      "outcome": "Acquired",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["food"],
+        "model": ["ondemand"],
+        "customer": ["urban"],
+        "revenue": ["commission", "fees"],
+        "acquisition": ["discounts"],
+        "dependencies": ["delivery", "funding", "parent"]
+      },
+      "risks": [
+        {
+          "text": "About $2.3M raised against better-funded Foodpanda",
+          "theme": "competition"
+        },
+        {
+          "text": "Demand fell when discounts ended and full fees applied",
+          "theme": "discount"
+        },
+        {
+          "text": "Expanded to 30 areas after the Daraz sale, then cut back",
+          "theme": "parent"
+        }
+      ],
+      "mainSource": {
+        "title": "Dhaka Tribune: HungryNaki falls on its sword",
+        "url": "https://www.dhakatribune.com/business/commerce/240119/hungrynaki-falls-on-its-sword"
+      }
+    },
+    {
+      "slug": "e-orange",
+      "name": "E-orange",
+      "sector": "eCommerce",
+      "years": "2019–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["ownretail"],
+        "customer": ["urban"],
+        "revenue": ["margin"],
+        "acquisition": ["discounts", "bigads"],
+        "dependencies": ["advance", "licence"]
+      },
+      "risks": [
+        {
+          "text": "Deepest discounts in the sector, paid upfront, delivered later",
+          "theme": "advance"
+        },
+        {
+          "text": "Never registered as a company; ownership changed mid-crisis",
+          "theme": "governance"
+        },
+        {
+          "text": "Deliveries stalled once July 2021 escrow took effect",
+          "theme": "regulation"
+        }
+      ],
+      "mainSource": {
+        "title": "TBS: E-Orange owners sent to jail",
+        "url": "https://www.tbsnews.net/economy/corporates/two-owners-e-orange-sent-jail-289639"
+      }
+    },
+    {
+      "slug": "alesha-mart",
+      "name": "Alesha Mart",
+      "sector": "eCommerce",
+      "years": "2020–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["ownretail"],
+        "customer": ["urban"],
+        "revenue": ["margin"],
+        "acquisition": ["discounts", "bigads"],
+        "dependencies": ["advance", "licence", "delivery"]
+      },
+      "risks": [
+        {
+          "text": "Sold below cost against advances with no reported outside capital",
+          "theme": "advance"
+        },
+        {
+          "text": "Advertised motorcycle stock far exceeded what was delivered",
+          "theme": "delivery"
+        },
+        {
+          "text": "2021 delivery and escrow rules cut off funds used for old orders",
+          "theme": "regulation"
+        }
+      ],
+      "mainSource": {
+        "title": "TBS: Alesha Mart goes kaput",
+        "url": "https://www.tbsnews.net/economy/alesha-mart-goes-kaput-338026"
+      }
+    },
+    {
+      "slug": "qcoom-qcoom-com",
+      "name": "Qcoom",
+      "sector": "eCommerce",
+      "years": "2020–2023",
+      "outcome": "Defunct",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["marketplace", "ownretail"],
+        "customer": ["urban"],
+        "revenue": ["margin", "commission"],
+        "acquisition": ["discounts"],
+        "dependencies": ["advance", "licence", "delivery"]
+      },
+      "risks": [
+        {
+          "text": "Motorcycles advertised at about Tk 1.20 lakh against a Tk 1.67 lakh market price",
+          "theme": "discount"
+        },
+        {
+          "text": "Orders outran stock; about 22,000 motorcycles reportedly owed or refunded",
+          "theme": "advance"
+        },
+        {
+          "text": "Escrow froze about Tk 165 crore of advances in mid-2021",
+          "theme": "regulation"
+        }
+      ],
+      "mainSource": {
+        "title": "Daily Star: Customers yet to get Tk 600cr back",
+        "url": "https://www.thedailystar.net/business/news/ecommerce-scam-customers-yet-get-tk-600cr-back-3320106"
+      }
+    },
+    {
+      "slug": "ekhanei",
+      "name": "Ekhanei",
+      "sector": "Classifieds",
+      "years": "2006–2017",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["classifieds"],
+        "model": ["marketplace", "free"],
+        "customer": ["urban"],
+        "revenue": ["ads"],
+        "acquisition": ["bigads"],
+        "dependencies": ["parent"]
+      },
+      "risks": [
+        {
+          "text": "Never found a path to profit; no paid-listing model took hold",
+          "theme": "nomodel"
+        },
+        {
+          "text": "Ownership changes in 2010, 2014 and 2015 reset strategy",
+          "theme": "parent"
+        },
+        { "text": "Bikroy overtook it in classifieds", "theme": "competition" }
+      ],
+      "mainSource": {
+        "title": "Future Startup: Ekhanei shuts down",
+        "url": "https://futurestartup.com/2017/05/16/online-classifieds-marketplace-ekhanei-shuts/"
+      }
+    },
+    {
+      "slug": "dhamaka-shopping",
+      "name": "Dhamaka Shopping",
+      "sector": "eCommerce",
+      "years": "2020–2021",
+      "outcome": "Defunct",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["ecom"],
+        "model": ["ownretail"],
+        "customer": ["urban"],
+        "revenue": ["margin"],
+        "acquisition": ["discounts"],
+        "dependencies": ["advance", "credit", "licence"]
+      },
+      "risks": [
+        {
+          "text": "Customer money mixed with group funds; no separate company account",
+          "theme": "governance"
+        },
+        {
+          "text": "Vouchers and cards promised more than was funded",
+          "theme": "discount"
+        },
+        {
+          "text": "About 650 merchants owed around Tk 200 crore in credit",
+          "theme": "credit"
+        }
+      ],
+      "mainSource": {
+        "title": "TBS: BB freezes 14 Dhamaka accounts",
+        "url": "https://www.tbsnews.net/economy/dhamakashopping-bb-freezes-14-bank-accounts-over-alleged-money-laundering-279463"
+      }
+    },
+    {
+      "slug": "pipilika",
+      "name": "Pipilika",
+      "sector": "Search",
+      "years": "2013–2021",
+      "outcome": "Shut down",
+      "causesInferred": false,
+      "tags": {
+        "industry": ["search"],
+        "model": ["free"],
+        "customer": ["urban", "youth"],
+        "revenue": ["grant"],
+        "acquisition": ["organic"],
+        "dependencies": ["funding", "platform"]
+      },
+      "risks": [
+        {
+          "text": "No revenue of its own; each year depended on someone else's budget",
+          "theme": "funding"
+        },
+        {
+          "text": "Google closed the Bangla quality gap and held default placement",
+          "theme": "competition"
+        },
+        {
+          "text": "a2i contract ended with the final instalment unpaid",
+          "theme": "nomodel"
+        }
+      ],
+      "mainSource": {
+        "title": "Daily Star: Pipilika takes off",
+        "url": "https://www.thedailystar.net/news/first-bangla-search-engine-pipilika-takes-off"
+      }
+    }
+  ]
+}
